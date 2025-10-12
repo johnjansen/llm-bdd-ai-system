@@ -1,0 +1,40 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-12">
+      <h1 class="display-4">LLM BDD Application</h1>
+      <p class="lead">Manage your projects, constraints, and BDD features</p>
+      
+      <div class="row mt-4">
+        <div class="col-md-4">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Projects</h5>
+              <p class="card-text">Manage your development projects and git repositories.</p>
+              <%= link_to "Projects", projects_path, class: "btn btn-primary" %>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Constraints</h5>
+              <p class="card-text">Define and manage business rules and technical constraints.</p>
+              <%= link_to "Constraints", constraints_path, class: "btn btn-success" %>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Constraint Types</h5>
+              <p class="card-text">Organize constraints by categories and types.</p>
+              <%= link_to "Constraint Types", constraint_types_path, class: "btn btn-info" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,80 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8">
+      <h1>Create New Constraint</h1>
+      
+      <%= form_with model: @constraint, local: true, class: "mt-4" do |form| %>
+        <% if @constraint.errors.any? %>
+          <div class="alert alert-danger" role="alert">
+            <h4><%= pluralize(@constraint.errors.count, "error") %> prohibited this constraint from being saved:</h4>
+            <ul class="mb-0">
+              <% @constraint.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="mb-3">
+          <%= form.label :title, "Title", class: "form-label" %>
+          <%= form.text_field :title, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :description, "Description", class: "form-label" %>
+          <%= form.text_area :description, rows: 4, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :constraint_type_id, "Constraint type", class: "form-label" %>
+          <%= form.select :constraint_type_id, 
+                         options_from_collection_for_select(@constraint_types, :id, :name), 
+                         { prompt: "Select a constraint type" },
+                         { class: "form-select" } %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :scope, "Scope", class: "form-label" %>
+          <%= form.select :scope, 
+                         options_for_select([
+                           ["General (applies to all)", "general"],
+                           ["User-specific", "user"], 
+                           ["Project-specific", "project"],
+                           ["Organization-specific", "organization"]
+                         ], @constraint.scope),
+                         { prompt: "Select scope" },
+                         { class: "form-select" } %>
+        </div>
+
+        <div class="mb-3" id="scope-id-field" style="display: none;">
+          <%= form.label :scope_id, "Scope ID", class: "form-label" %>
+          <%= form.number_field :scope_id, class: "form-control", placeholder: "Enter ID for user/project/organization" %>
+          <div class="form-text">Only required for user/project/organization scopes</div>
+        </div>
+
+        <div class="mb-3">
+          <%= form.submit "Create Constraint", class: "btn btn-success" %>
+          <%= link_to "Cancel", constraints_path, class: "btn btn-secondary ms-2" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const scopeSelect = document.querySelector("#constraint_scope");
+    const scopeIdField = document.querySelector("#scope-id-field");
+    
+    function toggleScopeId() {
+      if (scopeSelect.value && scopeSelect.value !== "general") {
+        scopeIdField.style.display = "block";
+      } else {
+        scopeIdField.style.display = "none";
+      }
+    }
+    
+    scopeSelect.addEventListener("change", toggleScopeId);
+    toggleScopeId(); // Initial check
+  });
+</script>

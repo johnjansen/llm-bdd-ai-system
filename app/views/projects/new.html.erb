@@ -1,0 +1,29 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8">
+      <h1>Create New Project</h1>
+      
+      <%= form_with model: @project, local: true, class: "mt-4" do |form| %>
+        <div class="mb-3">
+          <%= form.label :name, class: "form-label" %>
+          <%= form.text_field :name, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :description, class: "form-label" %>
+          <%= form.text_area :description, rows: 4, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :git_remote, "Git Remote URL", class: "form-label" %>
+          <%= form.url_field :git_remote, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.submit "Create Project", class: "btn btn-success" %>
+          <%= link_to "Cancel", projects_path, class: "btn btn-secondary ms-2" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
