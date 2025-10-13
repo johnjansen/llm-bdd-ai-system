@@ -1,5 +1,7 @@
 require 'rails_helper'
 
+require_relative '../../../app/mcp/tools/list_projects_tool'
+
 RSpec.describe ListProjectsTool, type: :model do
   describe '.call' do
     let(:server_context) { { request_id: 'test-123' } }
