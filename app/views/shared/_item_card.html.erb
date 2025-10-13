@@ -1,0 +1,106 @@
+<%
+  # Set defaults for all variables
+  title = local_assigns[:title] || ''
+  title_path = local_assigns[:title_path]
+  description = local_assigns[:description]
+  resource = local_assigns[:resource]
+  badges = local_assigns[:badges] || []
+  tags = local_assigns[:tags] || []
+  show_actions = local_assigns.fetch(:show_actions, resource.present?)
+  action_size = local_assigns[:action_size] || 'sm'
+  css_classes = local_assigns[:css_classes] || 'overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-gray-900/5 dark:bg-gray-800 dark:ring-white/10'
+%>
+
+<div class="<%= css_classes %>">
+  <div class="px-6 py-4">
+    <!-- Header -->
+    <div class="flex items-start justify-between">
+      <div class="min-w-0 flex-1">
+        <% if block_given? && content_for?(:custom_header) %>
+          <%= yield :custom_header %>
+        <% else %>
+          <h3 class="text-sm font-semibold text-gray-900 dark:text-white">
+            <% if title_path.present? %>
+              <%= link_to title, title_path, class: "hover:text-indigo-600 dark:hover:text-indigo-400" %>
+            <% else %>
+              <%= title %>
+            <% end %>
+          </h3>
+
+          <!-- Badges -->
+          <% if badges.any? %>
+            <div class="mt-1 flex items-center gap-2">
+              <% badges.each do |badge| %>
+                <%
+                  badge_text = badge.is_a?(Hash) ? badge[:text] : badge.to_s
+                  badge_color = badge.is_a?(Hash) ? badge[:color] : 'gray'
+                  badge_bg = badge.is_a?(Hash) ? badge[:bg_color] : 'gray'
+                %>
+                <span class="inline-flex items-center rounded-full bg-<%= badge_bg %>-50 px-2 py-1 text-xs font-medium text-<%= badge_color %>-700 ring-1 ring-inset ring-<%= badge_color %>-700/10 dark:bg-<%= badge_bg %>-400/10 dark:text-<%= badge_color %>-400 dark:ring-<%= badge_color %>-400/30">
+                  <%= badge_text %>
+                </span>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+
+      <!-- Tags -->
+      <% if tags.any? %>
+        <div class="flex flex-wrap gap-1">
+          <% tags.each do |tag| %>
+            <%
+              if tag.respond_to?(:name) && tag.respond_to?(:color)
+                tag_name = tag.name
+                tag_color = case tag.color.to_s
+                           when 'orange' then { bg: '#FED7AA', text: '#9A3412' }
+                           when 'blue' then { bg: '#DBEAFE', text: '#1E40AF' }
+                           when 'red' then { bg: '#FECACA', text: '#DC2626' }
+                           when 'green' then { bg: '#D1FAE5', text: '#166534' }
+                           when 'purple' then { bg: '#E9D5FF', text: '#7C3AED' }
+                           when 'yellow' then { bg: '#FEF3C7', text: '#D97706' }
+                           when 'pink' then { bg: '#FCE7F3', text: '#BE185D' }
+                           else { bg: '#F3F4F6', text: '#374151' }
+                           end
+              else
+                tag_name = tag.to_s
+                tag_color = { bg: '#F3F4F6', text: '#374151' }
+              end
+            %>
+            <span class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset"
+                  style="background-color: <%= tag_color[:bg] %>; color: <%= tag_color[:text] %>;">
+              <%= tag_name %>
+            </span>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Description -->
+    <% if description.present? %>
+      <div class="mt-4">
+        <p class="text-sm text-gray-600 dark:text-gray-400">
+          <%= description %>
+        </p>
+      </div>
+    <% end %>
+
+    <!-- Custom Content -->
+    <% if block_given? %>
+      <div class="mt-4">
+        <%= yield %>
+      </div>
+    <% end %>
+
+    <!-- Footer / Actions -->
+    <% if block_given? && content_for?(:custom_footer) %>
+      <div class="mt-4">
+        <%= yield :custom_footer %>
+      </div>
+    <% elsif show_actions && resource.present? %>
+      <div class="mt-4 flex items-center justify-end gap-2">
+        <%= render 'shared/action_buttons', resource: resource, size: action_size %>
+      </div>
+    <% end %>
+  </div>
+</div>

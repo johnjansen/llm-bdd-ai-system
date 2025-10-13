@@ -1,0 +1,75 @@
+<% content_for :page_title, "Constraint Topics" %>
+
+<div class="space-y-8">
+  <!-- Page Header -->
+  <%= render 'shared/page_header',
+      description: 'Organize constraints by topics and categories for better management.',
+      action_text: 'New Topic',
+      action_path: new_topic_path %>
+
+  <!-- Flash Messages -->
+  <%= render 'shared/flash_messages' %>
+
+  <!-- Topics Grid -->
+  <% if @topics.any? %>
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <% @topics.each do |topic| %>
+        <%= render 'shared/item_card',
+            title: topic.name,
+            title_path: topic_path(topic),
+            description: truncate(topic.description, length: 100),
+            resource: topic,
+            action_size: 'xs' do %>
+
+          <!-- Topic Color and Constraint Count -->
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <span class="inline-flex h-4 w-4 rounded-full"
+                    style="background-color: <%= topic.color == 'orange' ? '#F97316' : (topic.color == 'blue' ? '#3B82F6' : (topic.color == 'red' ? '#EF4444' : (topic.color == 'green' ? '#10B981' : (topic.color == 'purple' ? '#8B5CF6' : (topic.color == 'yellow' ? '#F59E0B' : (topic.color == 'pink' ? '#EC4899' : '#6B7280')))))) %>;"></span>
+              <span class="text-sm font-medium text-gray-500 dark:text-gray-400">
+                <%= topic.color.humanize %>
+              </span>
+            </div>
+            <span class="inline-flex items-center rounded-full bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10 dark:bg-gray-400/10 dark:text-gray-400 dark:ring-gray-400/20">
+              <%= topic.constraint_count %> constraint<%= topic.constraint_count == 1 ? '' : 's' %>
+            </span>
+          </div>
+
+          <!-- View Constraints Button -->
+          <% if topic.constraint_count > 0 %>
+            <div class="mt-3">
+              <%= link_to topic_path(topic), class: "btn-info btn-xs w-full" do %>
+                View Constraints
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- Topic Summary -->
+    <div class="rounded-lg bg-white shadow-sm ring-1 ring-gray-900/5 dark:bg-gray-800 dark:ring-white/10">
+      <div class="px-6 py-4">
+        <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-4">Topic Summary</h3>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <% @topics.limit(6).each do |topic| %>
+            <div class="flex items-center space-x-3">
+              <span class="inline-flex h-4 w-4 rounded-full"
+                    style="background-color: <%= topic.color == 'orange' ? '#F97316' : (topic.color == 'blue' ? '#3B82F6' : (topic.color == 'red' ? '#EF4444' : (topic.color == 'green' ? '#10B981' : (topic.color == 'purple' ? '#8B5CF6' : (topic.color == 'yellow' ? '#F59E0B' : (topic.color == 'pink' ? '#EC4899' : '#6B7280')))))) %>;"></span>
+              <span class="text-sm text-gray-900 dark:text-white">
+                <%= topic.name %> (<%= topic.constraint_count %> constraints)
+              </span>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% else %>
+    <%= render 'shared/empty_state',
+        title: 'No topics created',
+        description: 'Get started by creating your first constraint topic.',
+        action_text: 'Create your first topic',
+        action_path: new_topic_path,
+        icon: 'tag' %>
+  <% end %>
+</div>

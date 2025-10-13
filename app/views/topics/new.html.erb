@@ -1,0 +1,161 @@
+<% content_for :page_title, "New Topic" %>
+
+<div class="space-y-12">
+  <!-- Header -->
+  <div class="border-b border-gray-900/10 pb-12 dark:border-white/10">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-base/7 font-semibold text-gray-900 dark:text-white">
+          Create New Topic
+        </h2>
+        <p class="mt-1 text-sm/6 text-gray-600 dark:text-gray-400">
+          Define a new topic to categorize and organize your constraints by theme or area.
+        </p>
+      </div>
+      <div>
+        <%= link_to topics_path, class: "text-sm/6 font-semibold text-gray-900 dark:text-white" do %>
+          Back to Topics
+        <% end %>
+      </div>
+    </div>
+
+    <%= form_with(model: @topic, local: true, class: "mt-10") do |form| %>
+      <!-- Error Messages -->
+      <% if @topic.errors.any? %>
+        <div class="rounded-md bg-red-50 p-4 mb-6 dark:bg-red-900/20">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-red-800 dark:text-red-200">
+                <%= pluralize(@topic.errors.count, "error") %> prohibited this topic from being saved:
+              </h3>
+              <div class="mt-2 text-sm text-red-700 dark:text-red-300">
+                <ul class="list-disc space-y-1 pl-5">
+                  <% @topic.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
+        <!-- Name Field -->
+        <div class="sm:col-span-4">
+          <%= form.label :name, class: "block text-sm/6 font-medium text-gray-900 dark:text-white" do %>
+            Topic Name <span class="text-red-500">*</span>
+          <% end %>
+          <div class="mt-2">
+            <%= form.text_field :name,
+                class: "block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-indigo-500",
+                placeholder: "e.g., Security, Performance, Testing",
+                required: true,
+                autofocus: true %>
+          </div>
+          <% if @topic.errors[:name].any? %>
+            <p class="mt-2 text-sm text-red-600 dark:text-red-400">
+              <%= @topic.errors[:name].first %>
+            </p>
+          <% end %>
+          <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+            Choose a clear, descriptive name for this topic.
+          </p>
+        </div>
+
+        <!-- Color Field -->
+        <div class="sm:col-span-2">
+          <%= form.label :color, "Color Theme", class: "block text-sm/6 font-medium text-gray-900 dark:text-white" %>
+          <div class="mt-2 grid grid-cols-1">
+            <%= form.select :color,
+                options_for_select([
+                  ['Red', 'red'],
+                  ['Blue', 'blue'],
+                  ['Green', 'green'],
+                  ['Orange', 'orange'],
+                  ['Purple', 'purple'],
+                  ['Yellow', 'yellow'],
+                  ['Pink', 'pink'],
+                  ['Gray', 'gray']
+                ]),
+                { prompt: 'Select a color' },
+                { class: "col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-1.5 pr-8 pl-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:*:bg-gray-800 dark:focus:outline-indigo-500" } %>
+            <svg viewBox="0 0 16 16" fill="currentColor" data-slot="icon" aria-hidden="true" class="pointer-events-none col-start-1 row-start-1 mr-2 size-5 self-center justify-self-end text-gray-500 sm:size-4 dark:text-gray-400">
+              <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
+            </svg>
+          </div>
+          <% if @topic.errors[:color].any? %>
+            <p class="mt-2 text-sm text-red-600 dark:text-red-400">
+              <%= @topic.errors[:color].first %>
+            </p>
+          <% end %>
+          <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+            This color will be used to visually identify the topic.
+          </p>
+        </div>
+
+        <!-- Description Field -->
+        <div class="col-span-full">
+          <%= form.label :description, class: "block text-sm/6 font-medium text-gray-900 dark:text-white" do %>
+            Description <span class="text-red-500">*</span>
+          <% end %>
+          <div class="mt-2">
+            <%= form.text_area :description,
+                rows: 4,
+                class: "block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-indigo-500",
+                placeholder: "Describe what types of constraints should be categorized under this topic",
+                required: true %>
+          </div>
+          <% if @topic.errors[:description].any? %>
+            <p class="mt-2 text-sm text-red-600 dark:text-red-400">
+              <%= @topic.errors[:description].first %>
+            </p>
+          <% end %>
+          <p class="mt-3 text-sm/6 text-gray-600 dark:text-gray-400">
+            Provide a clear description to help team members choose the right topic for their constraints.
+          </p>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="mt-6 flex items-center justify-end gap-x-6">
+        <%= link_to topics_path, class: "text-sm/6 font-semibold text-gray-900 dark:text-white" do %>
+          Cancel
+        <% end %>
+        <%= form.submit "Create Topic",
+            class: "rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:shadow-none dark:focus-visible:outline-indigo-500" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Help Section -->
+  <div class="max-w-2xl">
+    <div class="rounded-md bg-blue-50 p-4 dark:bg-blue-900/20">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="ml-3">
+          <h3 class="text-sm font-medium text-blue-800 dark:text-blue-200">
+            Tips for Creating Topics
+          </h3>
+          <div class="mt-2 text-sm text-blue-700 dark:text-blue-300">
+            <ul class="list-disc space-y-1 pl-5">
+              <li>Use broad categories that can encompass multiple related constraints</li>
+              <li>Choose colors that make sense for the topic (e.g., red for security, green for performance)</li>
+              <li>Write clear descriptions that help users understand when to apply this topic</li>
+              <li>Consider how topics will help filter and organize constraints in your workflow</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

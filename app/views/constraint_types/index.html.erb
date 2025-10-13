@@ -1,0 +1,49 @@
+<% content_for :page_title, "Constraint Types" %>
+
+<div class="space-y-8">
+  <!-- Page Header -->
+  <%= render 'shared/page_header',
+      description: 'Organize and categorize your constraints by types. Define templates for different kinds of business rules and technical standards.',
+      action_text: 'New Constraint Type',
+      action_path: new_constraint_type_path %>
+
+  <!-- Flash Messages -->
+  <%= render 'shared/flash_messages' %>
+
+  <!-- Constraint Types Grid -->
+  <% if @constraint_types.any? %>
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <% @constraint_types.includes(:constraints).each do |constraint_type| %>
+        <%= render 'shared/item_card',
+            title: constraint_type.name,
+            title_path: constraint_type,
+            description: truncate(constraint_type.description, length: 120),
+            resource: constraint_type,
+            badges: [
+              { text: pluralize(constraint_type.constraints.count, 'constraint'), color: 'indigo', bg_color: 'indigo' }
+            ],
+            action_size: 'sm' do %>
+
+          <!-- Creation Info -->
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-gray-500 dark:text-gray-400">
+              Created <%= time_ago_in_words(constraint_type.created_at) %> ago
+            </span>
+            <% if constraint_type.constraints.count > 0 %>
+              <span class="inline-flex items-center rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-800 dark:bg-green-900 dark:text-green-200">
+                Active
+              </span>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <%= render 'shared/empty_state',
+        title: 'No constraint types',
+        description: 'Get started by creating your first constraint type to organize your business rules and technical standards.',
+        action_text: 'Create your first constraint type',
+        action_path: new_constraint_type_path,
+        icon: 'collection' %>
+  <% end %>
+</div>

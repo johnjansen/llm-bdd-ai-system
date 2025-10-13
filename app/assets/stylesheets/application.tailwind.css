@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #4f46e5;
+    --color-primary-hover: #4338ca;
+    --color-secondary: #6b7280;
+    --color-success: #059669;
+    --color-warning: #d97706;
+    --color-danger: #dc2626;
+}
+
+@layer base {
+    html {
+        font-family: system-ui, sans-serif;
+    }
+}
+
+@layer utilities {
+    /* Base Button Class */
+    .btn {
+        @apply inline-flex items-center justify-center font-medium rounded-md transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap select-none;
+    }
+
+    /* Primary Button Variants */
+    .btn-primary {
+        @apply btn px-4 py-2 text-sm shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 hover:shadow-md focus:ring-indigo-500 active:bg-indigo-800;
+    }
+
+    .btn-secondary {
+        @apply btn px-4 py-2 text-sm border border-gray-300 shadow-sm text-gray-700 bg-white hover:bg-gray-50 hover:shadow-md focus:ring-indigo-500 active:bg-gray-100;
+    }
+
+    .btn-success {
+        @apply btn px-4 py-2 text-sm shadow-sm text-white bg-green-600 hover:bg-green-700 hover:shadow-md focus:ring-green-500 active:bg-green-800;
+    }
+
+    .btn-warning {
+        @apply btn px-4 py-2 text-sm shadow-sm text-white bg-yellow-500 hover:bg-yellow-600 hover:shadow-md focus:ring-yellow-500 active:bg-yellow-700;
+    }
+
+    .btn-danger {
+        @apply btn px-4 py-2 text-sm shadow-sm text-white bg-red-600 hover:bg-red-700 hover:shadow-md focus:ring-red-500 active:bg-red-800;
+    }
+
+    .btn-info {
+        @apply btn px-4 py-2 text-sm shadow-sm text-white bg-blue-600 hover:bg-blue-700 hover:shadow-md focus:ring-blue-500 active:bg-blue-800;
+    }
+
+    /* Outline Button Variants */
+    .btn-outline-primary {
+        @apply btn px-4 py-2 text-sm border-2 border-indigo-600 text-indigo-600 bg-transparent hover:bg-indigo-600 hover:text-white focus:ring-indigo-500 active:bg-indigo-700;
+    }
+
+    .btn-outline-secondary {
+        @apply btn px-4 py-2 text-sm border-2 border-gray-400 text-gray-600 bg-transparent hover:bg-gray-400 hover:text-white focus:ring-gray-500 active:bg-gray-500;
+    }
+
+    .btn-outline-success {
+        @apply btn px-4 py-2 text-sm border-2 border-green-600 text-green-600 bg-transparent hover:bg-green-600 hover:text-white focus:ring-green-500 active:bg-green-700;
+    }
+
+    .btn-outline-danger {
+        @apply btn px-4 py-2 text-sm border-2 border-red-600 text-red-600 bg-transparent hover:bg-red-600 hover:text-white focus:ring-red-500 active:bg-red-700;
+    }
+
+    /* Size Variants */
+    .btn-xs {
+        @apply px-2 py-1 text-xs;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1.5 text-sm;
+    }
+
+    .btn-lg {
+        @apply px-6 py-3 text-base;
+    }
+
+    .btn-xl {
+        @apply px-8 py-4 text-lg;
+    }
+
+    /* Special Variants */
+    .btn-ghost {
+        @apply btn px-4 py-2 text-sm text-gray-600 bg-transparent hover:bg-gray-100 focus:ring-gray-500 active:bg-gray-200;
+    }
+
+    .btn-gradient {
+        @apply btn px-4 py-2 text-sm shadow-sm text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 hover:shadow-md focus:ring-indigo-500 active:from-indigo-800 active:to-purple-800;
+    }
+
+    .btn-close {
+        @apply btn p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full focus:ring-gray-500;
+    }
+
+    .no-wrap {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        min-width: max-content !important;
+    }
+
+    .form-input {
+        @apply block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder:text-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-sm;
+    }
+
+    .form-select {
+        @apply block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-sm;
+    }
+
+    .form-textarea {
+        @apply block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder:text-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-sm;
+    }
+
+    .card {
+        @apply bg-white shadow rounded-lg border border-gray-200;
+    }
+
+    .card-header {
+        @apply px-6 py-4 border-b border-gray-200;
+    }
+
+    .card-body {
+        @apply px-6 py-4;
+    }
+
+    .badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    }
+
+    .badge-primary {
+        @apply bg-indigo-100 text-indigo-800;
+    }
+
+    .badge-secondary {
+        @apply bg-gray-100 text-gray-800;
+    }
+
+    .badge-success {
+        @apply bg-green-100 text-green-800;
+    }
+
+    .badge-warning {
+        @apply bg-yellow-100 text-yellow-800;
+    }
+
+    .badge-danger {
+        @apply bg-red-100 text-red-800;
+    }
+
+    .table {
+        @apply min-w-full divide-y divide-gray-200;
+    }
+
+    .table th {
+        @apply px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider;
+    }
+
+    .table td {
+        @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900;
+    }
+
+    .table tbody {
+        @apply bg-white divide-y divide-gray-200;
+    }
+
+    .alert {
+        @apply p-4 rounded-md;
+    }
+
+    .alert-info {
+        @apply bg-blue-50 text-blue-700;
+    }
+
+    .alert-success {
+        @apply bg-green-50 text-green-700;
+    }
+
+    .alert-warning {
+        @apply bg-yellow-50 text-yellow-700;
+    }
+
+    .alert-danger {
+        @apply bg-red-50 text-red-700;
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .animate-slide-in-right {
+        animation: slideInRight 0.3s ease-in-out;
+    }
+
+    .animate-slide-out-right {
+        animation: slideOutRight 0.3s ease-in-out;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+.flash-message {
+    transition: all 0.3s ease-in-out;
+}
+
+.flash-message.fade-out {
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.loading {
+    position: relative;
+    color: transparent;
+}
+
+.loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid #e5e7eb;
+    border-top-color: #6366f1;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

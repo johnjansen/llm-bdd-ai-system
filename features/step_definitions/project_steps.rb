@@ -27,3 +27,7 @@ end
 Then('I should be redirected to the projects list') do
   expect(page).to have_current_path(projects_path)
 end
+
+When('I click on {string} in the tab bar') do |link_text|
+  click_link(link_text)
+end

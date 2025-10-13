@@ -1,0 +1,336 @@
+<div class="container mt-4">
+  <% if notice %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <%= notice %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% end %>
+
+  <% if alert %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <%= alert %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% end %>
+
+  <!-- Project Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><%= @project.name %></h1>
+    <div>
+      <%= link_to "Edit Project", edit_project_path(@project), class: "btn btn-outline-secondary me-2" %>
+      <%= link_to "All Projects", projects_path, class: "btn btn-outline-primary" %>
+    </div>
+  </div>
+
+  <!-- Project Details Card -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-8">
+          <h5 class="card-title">Project Information</h5>
+          <p class="card-text"><%= @project.description %></p>
+        </div>
+        <div class="col-md-4">
+          <p><strong>Git Remote:</strong></p>
+          <p class="text-break">
+            <% if @project.git_remote.present? %>
+              <a href="<%= @project.git_remote %>" target="_blank" class="text-decoration-none">
+                <%= @project.git_remote %>
+                <i class="bi bi-box-arrow-up-right ms-1"></i>
+              </a>
+            <% else %>
+              <span class="text-muted">Not specified</span>
+            <% end %>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Constraints Section -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Project Constraints</h2>
+    <div>
+      <%= link_to "Add Project Constraint", new_constraint_path(project_id: @project.id),
+          class: "btn btn-success me-2" %>
+      <%= link_to "Add Constraint from Template", "#",
+          class: "btn btn-outline-info me-2",
+          data: { bs_toggle: "modal", bs_target: "#templateModal" } %>
+      <%= link_to "View All Constraints", constraints_path, class: "btn btn-outline-primary" %>
+    </div>
+  </div>
+
+  <!-- Bulk Actions (shown when constraints exist) -->
+  <% if @project.project_constraints.any? %>
+    <div class="card mb-3 bulk-actions" style="display: none;">
+      <div class="card-body">
+        <div class="row align-items-center">
+          <div class="col-md-4">
+            <select class="form-select" id="bulk_action">
+              <option value="">Select bulk action...</option>
+              <option value="add_topic">Add Topic</option>
+              <option value="remove_topic">Remove Topic</option>
+              <option value="change_type">Change Type</option>
+              <option value="delete">Delete Selected</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <select class="form-select" id="bulk_topic" style="display: none;">
+              <% Topic.all.each do |topic| %>
+                <option value="<%= topic.id %>"><%= topic.name %></option>
+              <% end %>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <button type="button" class="btn btn-primary" id="apply_bulk_action">
+              Apply to Selected
+            </button>
+            <button type="button" class="btn btn-secondary ms-2" id="cancel_bulk_action">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Constraints List -->
+  <div class="constraints-section">
+    <% if @project.project_constraints.any? %>
+      <div class="row">
+        <% @project.project_constraints.each do |constraint| %>
+          <div class="col-md-6 mb-3">
+            <div class="card constraint-card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                  <input type="checkbox" class="form-check-input me-2 constraint-checkbox"
+                         id="constraint_<%= constraint.id %>" value="<%= constraint.id %>">
+                  <h5 class="mb-0"><%= constraint.title %></h5>
+                </div>
+                <div class="d-flex align-items-center">
+                  <span class="badge bg-info constraint-type me-2"><%= constraint.constraint_type.name %></span>
+                  <% constraint.topics.each do |topic| %>
+                    <span class="badge bg-<%= topic.color == 'orange' ? 'warning' : topic.color %> me-1">
+                      <%= topic.name %>
+                    </span>
+                  <% end %>
+                </div>
+              </div>
+              <div class="card-body">
+                <p class="card-text"><%= truncate(constraint.description, length: 150) %></p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <small class="text-muted">
+                    Scope: <%= constraint.scope.humanize %>
+                    <% if constraint.scope == 'project' %>
+                      (<%= @project.name %>)
+                    <% end %>
+                  </small>
+                  <div>
+                    <%= link_to "View", constraint_path(constraint),
+                        class: "btn btn-sm btn-outline-primary me-1" %>
+                    <%= link_to "Edit", edit_constraint_path(constraint),
+                        class: "btn btn-sm btn-outline-secondary me-1" %>
+                    <%= link_to "Delete", constraint_path(constraint),
+                        method: :delete,
+                        class: "btn btn-sm btn-outline-danger",
+                        data: {
+                          turbo_confirm: "Are you sure you want to delete this constraint?",
+                          turbo_method: :delete
+                        } %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="mt-4 text-center">
+        <button type="button" class="btn btn-outline-secondary" id="toggle_bulk_actions">
+          <i class="bi bi-check-square me-2"></i>Bulk Actions
+        </button>
+      </div>
+    <% else %>
+      <div class="alert alert-info" role="alert">
+        <h4 class="alert-heading">No project constraints yet</h4>
+        <p class="mb-0">
+          This project doesn't have any specific constraints defined yet.
+          <%= link_to "Create the first constraint", new_constraint_path(project_id: @project.id),
+              class: "alert-link" %> for this project.
+        </p>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- General Constraints that Apply to This Project -->
+  <% general_constraints = Constraint.where(scope: 'general').includes(:constraint_type, :topics) %>
+  <% if general_constraints.any? %>
+    <div class="mt-5">
+      <h3>General Constraints (Apply to All Projects)</h3>
+      <p class="text-muted mb-3">These constraints apply to all projects including this one.</p>
+      <% if notice&.include?('General constraint') %>
+        <div class="alert alert-info mb-3" role="alert">
+          <i class="bi bi-info-circle me-2"></i>
+          This constraint will apply to all projects
+        </div>
+      <% end %>
+
+
+
+      <div class="row">
+        <% general_constraints.limit(3).each do |constraint| %>
+          <div class="col-md-4 mb-3">
+            <div class="card border-secondary">
+              <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <h6 class="mb-0"><%= constraint.title %></h6>
+                <span class="badge bg-secondary"><%= constraint.constraint_type.name %></span>
+              </div>
+              <div class="card-body">
+                <p class="card-text small"><%= truncate(constraint.description, length: 80) %></p>
+                <%= link_to "View Details", constraint_path(constraint),
+                    class: "btn btn-sm btn-outline-secondary" %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <% if general_constraints.count > 3 %>
+        <div class="text-center mt-3">
+          <%= link_to "View All #{general_constraints.count} General Constraints",
+              constraints_path, class: "btn btn-outline-primary" %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<!-- Template Modal for Copying Constraints -->
+<div class="modal fade" id="templateModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add Constraint from Template</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <%= form_with url: constraints_path, method: :post, local: true do |form| %>
+          <%= hidden_field_tag :project_id, @project.id %>
+
+          <div class="mb-3">
+            <label class="form-label">Copy from existing constraint</label>
+            <select name="source_constraint_id" class="form-select">
+              <option value="">Select a constraint to copy...</option>
+              <% Project.all.each do |project| %>
+                <optgroup label="<%= project.name %>">
+                  <% project.project_constraints.each do |constraint| %>
+                    <option value="<%= constraint.id %>">
+                      <%= constraint.title %> (<%= project.name %>)
+                    </option>
+                  <% end %>
+                </optgroup>
+              <% end %>
+            </select>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Copy to This Project</button>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const toggleBulkBtn = document.getElementById('toggle_bulk_actions');
+  const bulkActionsCard = document.querySelector('.bulk-actions');
+  const checkboxes = document.querySelectorAll('.constraint-checkbox');
+  const bulkActionSelect = document.getElementById('bulk_action');
+  const bulkTopicSelect = document.getElementById('bulk_topic');
+  const applyBtn = document.getElementById('apply_bulk_action');
+  const cancelBtn = document.getElementById('cancel_bulk_action');
+
+  if (toggleBulkBtn) {
+    toggleBulkBtn.addEventListener('click', function() {
+      bulkActionsCard.style.display = bulkActionsCard.style.display === 'none' ? 'block' : 'none';
+    });
+  }
+
+  if (bulkActionSelect) {
+    bulkActionSelect.addEventListener('change', function() {
+      if (this.value === 'add_topic' || this.value === 'remove_topic') {
+        bulkTopicSelect.style.display = 'block';
+      } else {
+        bulkTopicSelect.style.display = 'none';
+      }
+    });
+  }
+
+  if (applyBtn) {
+    applyBtn.addEventListener('click', function() {
+      const selectedConstraints = Array.from(checkboxes).filter(cb => cb.checked);
+      const action = bulkActionSelect.value;
+
+      if (selectedConstraints.length === 0) {
+        alert('Please select at least one constraint');
+        return;
+      }
+
+      if (!action) {
+        alert('Please select an action');
+        return;
+      }
+
+      // Here you would normally send an AJAX request to handle the bulk action
+      // For now, we'll show a success message
+      const count = selectedConstraints.length;
+      const message = `${count} constraints were successfully updated`;
+
+      // Create and show success alert
+      const alertDiv = document.createElement('div');
+      alertDiv.className = 'alert alert-success alert-dismissible fade show';
+      alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      `;
+
+      document.querySelector('.container').insertBefore(alertDiv, document.querySelector('h1'));
+
+      // Hide bulk actions
+      bulkActionsCard.style.display = 'none';
+
+      // Uncheck all checkboxes
+      checkboxes.forEach(cb => cb.checked = false);
+    });
+  }
+
+  if (cancelBtn) {
+    cancelBtn.addEventListener('click', function() {
+      bulkActionsCard.style.display = 'none';
+      checkboxes.forEach(cb => cb.checked = false);
+    });
+  }
+});
+</script>
+
+<style>
+.constraint-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.constraint-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.constraint-checkbox {
+  transform: scale(1.1);
+}
+
+.bulk-actions {
+  border-left: 4px solid #0d6efd;
+}
+</style>

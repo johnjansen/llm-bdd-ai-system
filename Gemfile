@@ -18,6 +18,12 @@ gem "stimulus-rails"
 gem "cssbundling-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
+# Official MCP Ruby SDK for Model Context Protocol servers and clients
+gem "mcp", "~> 0.3.0"
+# HTTP client for MCP transport layer
+gem "faraday", ">= 2.0"
+# JSON-RPC handler required by MCP server
+gem "json_rpc_handler"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
@@ -70,14 +76,14 @@ end
 # BDD Testing Gems
 group :development, :test do
   # Cucumber for BDD feature testing
-  gem 'cucumber-rails', require: false
+  gem 'cucumber-rails', '~> 3.0', require: false
   gem 'database_cleaner-active_record'
-  
+
   # RSpec for unit testing (alternative to minitest)
   gem 'rspec-rails'
   gem 'factory_bot_rails'
   gem 'faker'
-  
+
   # Additional testing utilities
   gem 'webdrivers' # Auto-manage browser drivers for Capybara
 end

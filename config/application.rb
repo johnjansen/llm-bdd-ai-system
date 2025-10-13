@@ -6,6 +6,9 @@ require "rails/all"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
+# Require MCP gem explicitly after bundler
+require 'mcp'
+
 module LlmBddFreshNosync
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.

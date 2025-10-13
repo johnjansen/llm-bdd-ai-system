@@ -1,0 +1,72 @@
+<nav class="relative flex flex-1 flex-col">
+  <ul role="list" class="flex flex-1 flex-col gap-y-7">
+    <li>
+      <ul role="list" class="-mx-2 space-y-1">
+        <li>
+          <%= link_to root_path, class: "group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold #{'bg-gray-50 text-indigo-600 dark:bg-white/5 dark:text-white' if current_page?(root_path)} #{'text-gray-700 hover:bg-gray-50 hover:text-indigo-600 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white' unless current_page?(root_path)}" do %>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 shrink-0 <%= current_page?(root_path) ? 'text-indigo-600 dark:text-white' : 'text-gray-400 group-hover:text-indigo-600 dark:text-gray-500 dark:group-hover:text-white' %>">
+              <path d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Dashboard
+          <% end %>
+        </li>
+        <li>
+          <%= link_to projects_path, class: "group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold #{'bg-gray-50 text-indigo-600 dark:bg-white/5 dark:text-white' if current_page?(projects_path) || controller_name == 'projects'} #{'text-gray-700 hover:bg-gray-50 hover:text-indigo-600 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white' unless current_page?(projects_path) || controller_name == 'projects'}" do %>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 shrink-0 <%= (current_page?(projects_path) || controller_name == 'projects') ? 'text-indigo-600 dark:text-white' : 'text-gray-400 group-hover:text-indigo-600 dark:text-gray-500 dark:group-hover:text-white' %>">
+              <path d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Projects
+          <% end %>
+        </li>
+        <li>
+          <%= link_to constraints_path, class: "group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold #{'bg-gray-50 text-indigo-600 dark:bg-white/5 dark:text-white' if current_page?(constraints_path) || controller_name == 'constraints'} #{'text-gray-700 hover:bg-gray-50 hover:text-indigo-600 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white' unless current_page?(constraints_path) || controller_name == 'constraints'}" do %>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 shrink-0 <%= (current_page?(constraints_path) || controller_name == 'constraints') ? 'text-indigo-600 dark:text-white' : 'text-gray-400 group-hover:text-indigo-600 dark:text-gray-500 dark:group-hover:text-white' %>">
+              <path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Constraints
+          <% end %>
+        </li>
+        <li>
+          <%= link_to constraint_types_path, class: "group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold #{'bg-gray-50 text-indigo-600 dark:bg-white/5 dark:text-white' if current_page?(constraint_types_path) || controller_name == 'constraint_types'} #{'text-gray-700 hover:bg-gray-50 hover:text-indigo-600 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white' unless current_page?(constraint_types_path) || controller_name == 'constraint_types'}" do %>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 shrink-0 <%= (current_page?(constraint_types_path) || controller_name == 'constraint_types') ? 'text-indigo-600 dark:text-white' : 'text-gray-400 group-hover:text-indigo-600 dark:text-gray-500 dark:group-hover:text-white' %>">
+              <path d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Constraint Types
+          <% end %>
+        </li>
+        <li>
+          <%= link_to topics_path, class: "group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold #{'bg-gray-50 text-indigo-600 dark:bg-white/5 dark:text-white' if current_page?(topics_path) || controller_name == 'topics'} #{'text-gray-700 hover:bg-gray-50 hover:text-indigo-600 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white' unless current_page?(topics_path) || controller_name == 'topics'}" do %>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 shrink-0 <%= (current_page?(topics_path) || controller_name == 'topics') ? 'text-indigo-600 dark:text-white' : 'text-gray-400 group-hover:text-indigo-600 dark:text-gray-500 dark:group-hover:text-white' %>">
+              <path d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="m6 6 3 3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Topics
+          <% end %>
+        </li>
+
+      </ul>
+    </li>
+    <li>
+      <div class="text-xs/6 font-semibold text-gray-400 dark:text-gray-500">Recent Projects</div>
+      <ul role="list" class="-mx-2 mt-2 space-y-1">
+        <% Project.limit(3).each_with_index do |project, index| %>
+          <li>
+            <%= link_to project_path(project), class: "group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold text-gray-700 hover:bg-gray-50 hover:text-indigo-600 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white" do %>
+              <span class="flex size-6 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-white text-[0.625rem] font-medium text-gray-400 group-hover:border-indigo-600 group-hover:text-indigo-600 dark:border-white/10 dark:bg-white/5 dark:group-hover:border-white/20 dark:group-hover:text-white">
+                <%= project.name[0].upcase %>
+              </span>
+              <span class="truncate"><%= project.name %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </li>
+    <li class="-mx-6 mt-auto">
+      <a href="#" class="flex items-center gap-x-4 px-6 py-3 text-sm/6 font-semibold text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-white/5">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="" class="size-8 rounded-full bg-gray-50 outline -outline-offset-1 outline-black/5 dark:bg-gray-800 dark:outline-white/10" />
+        <span class="sr-only">Your profile</span>
+        <span aria-hidden="true">BDD User</span>
+      </a>
+    </li>
+  </ul>
+</nav>

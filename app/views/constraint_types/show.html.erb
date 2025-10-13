@@ -1,0 +1,189 @@
+<% content_for :page_title, @constraint_type.name %>
+
+<div class="space-y-6">
+  <!-- Page Header -->
+  <%= render 'shared/page_header',
+      description: @constraint_type.description,
+      css_classes: 'border-b border-gray-900/10 pb-8 dark:border-white/10' %>
+
+  <!-- Flash Messages -->
+  <%= render 'shared/flash_messages' %>
+
+  <!-- Custom Actions -->
+  <div class="flex justify-end space-x-3 mb-8">
+    <%= link_to edit_constraint_type_path(@constraint_type), class: "btn-outline-primary" do %>
+      <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+      </svg>
+      Edit Type
+    <% end %>
+    <%= link_to constraint_types_path, class: "btn-outline-secondary" do %>
+      <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      </svg>
+      Back to List
+    <% end %>
+  </div>
+
+  <!-- Statistics -->
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="bg-white overflow-hidden shadow rounded-lg dark:bg-gray-800">
+      <div class="p-5">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <svg class="h-6 w-6 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="ml-5 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-gray-500 truncate dark:text-gray-400">Total Constraints</dt>
+              <dd class="text-lg font-medium text-gray-900 dark:text-white"><%= @constraints.count %></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white overflow-hidden shadow rounded-lg dark:bg-gray-800">
+      <div class="p-5">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <svg class="h-6 w-6 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v1H8V5z" />
+            </svg>
+          </div>
+          <div class="ml-5 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-gray-500 truncate dark:text-gray-400">Project Constraints</dt>
+              <dd class="text-lg font-medium text-gray-900 dark:text-white">
+                <%= @constraints.where(scope: 'project').count %>
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white overflow-hidden shadow rounded-lg dark:bg-gray-800">
+      <div class="p-5">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <svg class="h-6 w-6 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="ml-5 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-gray-500 truncate dark:text-gray-400">General Constraints</dt>
+              <dd class="text-lg font-medium text-gray-900 dark:text-white">
+                <%= @constraints.where(scope: 'general').count %>
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white overflow-hidden shadow rounded-lg dark:bg-gray-800">
+      <div class="p-5">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <svg class="h-6 w-6 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="ml-5 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-gray-500 truncate dark:text-gray-400">Created</dt>
+              <dd class="text-lg font-medium text-gray-900 dark:text-white">
+                <%= time_ago_in_words(@constraint_type.created_at) %> ago
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Constraints Section -->
+  <div class="bg-white shadow overflow-hidden sm:rounded-md dark:bg-gray-800">
+    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg leading-6 font-medium text-gray-900 dark:text-white">Constraints</h3>
+          <p class="mt-1 max-w-2xl text-sm text-gray-500 dark:text-gray-400">
+            All constraints organized under this type
+          </p>
+        </div>
+        <%= link_to new_constraint_path(constraint_type_id: @constraint_type.id), class: "btn-primary" do %>
+          <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg>
+          New Constraint
+        <% end %>
+      </div>
+    </div>
+
+    <% if @constraints.any? %>
+      <div class="grid grid-cols-1 gap-4">
+        <% @constraints.each do |constraint| %>
+          <%= render 'shared/item_card',
+              title: constraint.title,
+              title_path: constraint,
+              description: truncate(constraint.description, length: 100),
+              resource: constraint,
+              badges: [
+                { text: constraint.scope&.humanize || 'General', color: 'gray', bg_color: 'gray' }
+              ],
+              tags: [],
+              show_actions: true,
+              action_size: 'xs',
+              css_classes: 'bg-white shadow-sm ring-1 ring-gray-200 hover:bg-gray-50 dark:bg-gray-800 dark:ring-gray-700 dark:hover:bg-gray-700/50 transition-colors duration-200' %>
+        <% end %>
+      </div>
+    <% else %>
+      <%= render 'shared/empty_state',
+          title: 'No constraints yet',
+          description: 'Get started by creating the first constraint for this type.',
+          action_text: 'Create your first constraint',
+          action_path: new_constraint_path(constraint_type_id: @constraint_type.id),
+          icon: 'check' %>
+    <% end %>
+  </div>
+
+  <!-- Metadata -->
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg dark:bg-gray-800">
+    <div class="px-4 py-5 sm:p-6">
+      <h3 class="text-lg leading-6 font-medium text-gray-900 dark:text-white mb-4">Metadata</h3>
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+        <div>
+          <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Created</dt>
+          <dd class="mt-1 text-sm text-gray-900 dark:text-white">
+            <%= @constraint_type.created_at.strftime("%B %d, %Y at %I:%M %p") %>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated</dt>
+          <dd class="mt-1 text-sm text-gray-900 dark:text-white">
+            <%= @constraint_type.updated_at.strftime("%B %d, %Y at %I:%M %p") %>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Constraints</dt>
+          <dd class="mt-1 text-sm text-gray-900 dark:text-white">
+            <%= pluralize(@constraints.count, 'constraint') %>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Usage Distribution</dt>
+          <dd class="mt-1 text-sm text-gray-900 dark:text-white">
+            <%= @constraints.where(scope: 'project').count %> project-specific,
+            <%= @constraints.where(scope: 'general').count %> general
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</div>

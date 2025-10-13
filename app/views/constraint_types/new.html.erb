@@ -1,0 +1,136 @@
+<% content_for :page_title, "New Constraint Type" %>
+
+<div class="space-y-6">
+  <!-- Header -->
+  <div class="border-b border-gray-200 pb-5 dark:border-gray-700">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Create Constraint Type</h1>
+        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+          Define a new category for organizing your business rules and technical standards.
+        </p>
+      </div>
+      <div>
+        <%= link_to constraint_types_path, class: "btn-outline-secondary" do %>
+          <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          Back to Constraint Types
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="max-w-2xl">
+    <%= form_with model: @constraint_type, local: true, class: "space-y-6" do |form| %>
+      <!-- Error Messages -->
+      <% if @constraint_type.errors.any? %>
+        <div class="rounded-md bg-red-50 p-4 dark:bg-red-900/20">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-red-800 dark:text-red-200">
+                <%= pluralize(@constraint_type.errors.count, "error") %> prohibited this constraint type from being saved:
+              </h3>
+              <div class="mt-2 text-sm text-red-700 dark:text-red-300">
+                <ul class="list-disc space-y-1 pl-5">
+                  <% @constraint_type.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Form Fields -->
+      <div class="bg-white shadow rounded-lg p-6 dark:bg-gray-800">
+        <div class="space-y-6">
+          <!-- Name Field -->
+          <div>
+            <%= form.label :name, class: "block text-sm font-medium text-gray-700 dark:text-gray-300" do %>
+              Name <span class="text-red-500">*</span>
+            <% end %>
+            <div class="mt-1">
+              <%= form.text_field :name,
+                  class: "form-input #{'border-red-300 focus:border-red-500 focus:ring-red-500' if @constraint_type.errors[:name].any?}",
+                  placeholder: "e.g., Business Rules, Technical Standards, Security Policies",
+                  required: true,
+                  autofocus: true %>
+            </div>
+            <% if @constraint_type.errors[:name].any? %>
+              <p class="mt-2 text-sm text-red-600 dark:text-red-400">
+                <%= @constraint_type.errors[:name].first %>
+              </p>
+            <% end %>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+              Choose a clear, descriptive name for this constraint type.
+            </p>
+          </div>
+
+          <!-- Description Field -->
+          <div>
+            <%= form.label :description, class: "block text-sm font-medium text-gray-700 dark:text-gray-300" do %>
+              Description <span class="text-red-500">*</span>
+            <% end %>
+            <div class="mt-1">
+              <%= form.text_area :description,
+                  rows: 4,
+                  class: "form-textarea #{'border-red-300 focus:border-red-500 focus:ring-red-500' if @constraint_type.errors[:description].any?}",
+                  placeholder: "Describe what types of constraints will be organized under this category. Include any specific guidelines or examples.",
+                  required: true %>
+            </div>
+            <% if @constraint_type.errors[:description].any? %>
+              <p class="mt-2 text-sm text-red-600 dark:text-red-400">
+                <%= @constraint_type.errors[:description].first %>
+              </p>
+            <% end %>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+              Provide a detailed description to help users understand when to use this constraint type.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200 dark:border-gray-700">
+        <%= link_to constraint_types_path, class: "btn-secondary" do %>
+          Cancel
+        <% end %>
+        <%= form.submit "Create Constraint Type", class: "btn-success" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Help Section -->
+  <div class="max-w-2xl">
+    <div class="rounded-md bg-blue-50 p-4 dark:bg-blue-900/20">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="ml-3">
+          <h3 class="text-sm font-medium text-blue-800 dark:text-blue-200">
+            Tips for Creating Constraint Types
+          </h3>
+          <div class="mt-2 text-sm text-blue-700 dark:text-blue-300">
+            <ul class="list-disc space-y-1 pl-5">
+              <li>Use clear, specific names that indicate the purpose of constraints in this category</li>
+              <li>Consider grouping similar constraints together (e.g., "Security Policies", "Data Validation Rules")</li>
+              <li>Write descriptions that help team members choose the right type for new constraints</li>
+              <li>Think about how this type relates to your development workflow and project requirements</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

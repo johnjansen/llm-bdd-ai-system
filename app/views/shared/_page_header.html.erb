@@ -1,0 +1,24 @@
+<div class="<%= local_assigns[:css_classes] || 'border-b border-gray-900/10 pb-8 dark:border-white/10' %>">
+  <div class="flex items-center justify-between">
+    <div>
+      <% if local_assigns[:description].present? %>
+        <p class="text-sm/6 text-gray-600 dark:text-gray-400">
+          <%= local_assigns[:description] %>
+        </p>
+      <% end %>
+    </div>
+
+    <% if local_assigns[:action_text].present? && local_assigns[:action_path].present? %>
+      <div>
+        <%= link_to local_assigns[:action_path], class: "btn-primary" do %>
+          <% if local_assigns.fetch(:action_icon, true) %>
+            <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+          <% end %>
+          <%= local_assigns[:action_text] %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

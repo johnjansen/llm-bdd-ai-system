@@ -6,13 +6,13 @@ Rails.application.routes.draw do
 
   # Root route
   root "home#index"
-  
+
   # Main resources
   resources :projects
-  resources :constraints  
+  resources :constraints
   resources :constraint_types
 
   # MCP API endpoints
-  post "mcp", to: "mcp#index"
-  get "mcp", to: "mcp#index"
+  post "mcp", to: "mcp#create"
+  get "mcp", to: "mcp#show"
 end

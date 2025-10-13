@@ -1,101 +1,149 @@
-Given('I have projects in the system') do
-  @project1 = Project.create!(
-    name: 'E-commerce Platform',
-    description: 'A modern e-commerce platform with user management',
-    git_remote: 'https://github.com/company/ecommerce'
-  )
-  @project2 = Project.create!(
-    name: 'Blog System', 
-    description: 'Simple blog with comments and categories',
-    git_remote: 'https://github.com/company/blog'
-  )
+# frozen_string_literal: true
+
+When('I call the MCP echo tool with message {string}') do |message|
+  request_body = {
+    jsonrpc: "2.0",
+    id: 1,
+    method: "tools/call",
+    params: {
+      name: "echo",
+      arguments: {
+        message: message
+      }
+    }
+  }.to_json
+
+  page.driver.post('/mcp', request_body, { 'Content-Type' => 'application/json' })
+  @test_message = message
 end
 
-When('I make an MCP request to list projects') do
-  page.driver.post('/mcp', { action_name: 'list_projects' })
-  @response = JSON.parse(page.driver.response.body)
+Then('I should get back {string}') do |expected_response|
+  expect(page.driver.response.status).to eq(200)
+
+  response_data = JSON.parse(page.driver.response.body)
+  expect(response_data['jsonrpc']).to eq('2.0')
+  expect(response_data['result']).to be_present
+  expect(response_data['result']['isError']).to be false
+
+  content = response_data['result']['content']
+  expect(content).to be_an(Array)
+
+  text_item = content.find { |item| item['type'] == 'text' }
+  expect(text_item).to be_present
+  expect(text_item['text']).to eq(expected_response)
 end
 
-Then('I should receive a JSON response with project data') do
-  expect(@response['success']).to be true
-  expect(@response['action']).to eq('list_projects')
-  expect(@response['data']).to be_an(Array)
+When('I call the MCP {string} tool') do |tool_name|
+  request_body = {
+    jsonrpc: "2.0",
+    id: 1,
+    method: "tools/call",
+    params: {
+      name: tool_name,
+      arguments: {}
+    }
+  }.to_json
+
+  page.driver.post('/mcp', request_body, { 'Content-Type' => 'application/json' })
+  @last_tool_call = tool_name
 end
 
-Then('the response should include project names') do
-  project_names = @response['data'].map { |p| p['name'] }
-  expect(project_names).to include('E-commerce Platform')
-  expect(project_names).to include('Blog System')
+When('I call the MCP {string} tool with arguments:') do |tool_name, arguments_table|
+  arguments = {}
+  arguments_table.rows_hash.each do |key, value|
+    # Try to parse as JSON first, fallback to string
+    begin
+      arguments[key] = JSON.parse(value)
+    rescue JSON::ParserError
+      arguments[key] = value
+    end
+  end
+
+  request_body = {
+    jsonrpc: "2.0",
+    id: 1,
+    method: "tools/call",
+    params: {
+      name: tool_name,
+      arguments: arguments
+    }
+  }.to_json
+
+  page.driver.post('/mcp', request_body, { 'Content-Type' => 'application/json' })
+  @last_tool_call = tool_name
 end
 
-Then('the response should include git remotes') do
-  git_remotes = @response['data'].map { |p| p['git_remote'] }
-  expect(git_remotes).to include('https://github.com/company/ecommerce')
-  expect(git_remotes).to include('https://github.com/company/blog')
+Then('the MCP response should be successful') do
+  expect(page.driver.response.status).to eq(200)
+
+  response_data = JSON.parse(page.driver.response.body)
+  expect(response_data['jsonrpc']).to eq('2.0')
+  expect(response_data['result']).to be_present
+  expect(response_data['result']['isError']).to be false
 end
 
-When('I make an MCP request to create a project with:') do |table|
-  project_data = table.hashes.first
-  page.driver.post('/mcp', project_data.merge(action_name: 'create_project'))
-  @response = JSON.parse(page.driver.response.body)
-  @created_project_name = project_data['name']
+Then('the MCP response should contain {string}') do |expected_text|
+  expect(page.driver.response.status).to eq(200)
+
+  response_data = JSON.parse(page.driver.response.body)
+  content = response_data['result']['content']
+  expect(content).to be_an(Array)
+
+  text_item = content.find { |item| item['type'] == 'text' }
+  expect(text_item).to be_present
+  expect(text_item['text']).to include(expected_text)
 end
 
-Then('a new project should be created via MCP') do
-  expect(@response['success']).to be true
-  expect(@response['action']).to eq('create_project')
-  expect(Project.find_by(name: @created_project_name)).to be_present
+Then('the MCP response should have resource data') do
+  expect(page.driver.response.status).to eq(200)
+
+  response_data = JSON.parse(page.driver.response.body)
+  content = response_data['result']['content']
+  expect(content).to be_an(Array)
+
+  resource_item = content.find { |item| item['type'] == 'resource' }
+  expect(resource_item).to be_present
+  expect(resource_item['resource']).to be_present
+
+  @last_resource_data = resource_item['resource']
 end
 
-Then('I should receive a success response') do
-  expect(@response['success']).to be true
-end
+Then('the resource data should have {string} equal to {string}') do |field, expected_value|
+  # Auto-extract resource data if not already set
+  if @last_resource_data.nil?
+    expect(page.driver.response.status).to eq(200)
+    response_data = JSON.parse(page.driver.response.body)
+    content = response_data['result']['content']
+    resource_item = content.find { |item| item['type'] == 'resource' }
+    @last_resource_data = resource_item['resource'] if resource_item
+  end
 
-Given('I have a project with constraints') do
-  @project = Project.create!(
-    name: 'Test Project',
-    description: 'A test project with constraints',  
-    git_remote: 'https://github.com/test/project'
-  )
-  
-  # Create constraint types
-  @business_rules = ConstraintType.create!(
-    name: 'Business Rules',
-    description: 'Business logic constraints'
-  )
-  
-  # Create constraints
-  Constraint.create!(
-    title: 'User Authentication Required',
-    description: 'All endpoints must require user authentication',
-    constraint_type: @business_rules,
-    scope: 'project',
-    scope_id: @project.id
-  )
-  
-  Constraint.create!(
-    title: 'General Code Quality',
-    description: 'All code must follow clean code principles',
-    constraint_type: @business_rules, 
-    scope: 'general'
-  )
-end
+  expect(@last_resource_data).to be_present
 
-When('I make an MCP request to list project constraints') do
-  page.driver.post('/mcp', { 
-    action_name: 'applicable_constraints',
-    project_id: @project.id
-  })
-  @response = JSON.parse(page.driver.response.body)
-end
+  # Handle nested field access like "data.length"
+  field_parts = field.split('.')
+  actual_value = @last_resource_data
 
-Then('I should receive constraints data') do
-  expect(@response['success']).to be true
-  expect(@response['data']).to be_an(Array)
-  expect(@response['data'].length).to be > 0
-end
+  field_parts.each do |part|
+    if part == 'length' && actual_value.is_a?(Array)
+      actual_value = actual_value.length
+    else
+      actual_value = actual_value[part]
+    end
+  end
 
-Then('the response should include constraint types') do
-  constraint_types = @response['data'].map { |c| c['constraint_type'] }
-  expect(constraint_types).to include('Business Rules')
+  # Try to parse expected_value as integer, boolean, or keep as string
+  begin
+    expected_value = Integer(expected_value)
+  rescue ArgumentError
+    # Try boolean parsing
+    if expected_value.downcase == "true"
+      expected_value = true
+    elsif expected_value.downcase == "false"
+      expected_value = false
+    end
+    # Otherwise keep as string
+  end
+
+  expect(actual_value).to eq(expected_value)
 end

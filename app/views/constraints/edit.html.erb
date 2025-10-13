@@ -1,0 +1,167 @@
+<% content_for :page_title, "Edit Constraint" %>
+
+<div class="space-y-12">
+  <!-- Header -->
+  <div class="border-b border-gray-900/10 pb-12 dark:border-white/10">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-base/7 font-semibold text-gray-900 dark:text-white">
+          Edit Constraint
+        </h2>
+        <p class="mt-1 text-sm/6 text-gray-600 dark:text-gray-400">
+          Update the details and requirements for this constraint.
+        </p>
+      </div>
+      <div>
+        <%= link_to @constraint, class: "text-sm/6 font-semibold text-gray-900 dark:text-white" do %>
+          Back to Constraint
+        <% end %>
+      </div>
+    </div>
+
+    <%= form_with(model: @constraint, local: true, class: "mt-10") do |form| %>
+      <!-- Error Messages -->
+      <% if @constraint.errors.any? %>
+        <div class="rounded-md bg-red-50 p-4 mb-6 dark:bg-red-900/20">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-red-800 dark:text-red-200">
+                <%= pluralize(@constraint.errors.count, "error") %> prohibited this constraint from being saved:
+              </h3>
+              <div class="mt-2 text-sm text-red-700 dark:text-red-300">
+                <ul class="list-disc space-y-1 pl-5">
+                  <% @constraint.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
+        <!-- Title Field -->
+        <div class="sm:col-span-4">
+          <%= form.label :title, class: "block text-sm/6 font-medium text-gray-900 dark:text-white" do %>
+            Title <span class="text-red-500">*</span>
+          <% end %>
+          <div class="mt-2">
+            <%= form.text_field :title,
+                class: "block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-indigo-500",
+                placeholder: "Enter constraint title",
+                required: true %>
+          </div>
+        </div>
+
+        <!-- Description Field -->
+        <div class="col-span-full">
+          <%= form.label :description, class: "block text-sm/6 font-medium text-gray-900 dark:text-white" do %>
+            Description <span class="text-red-500">*</span>
+          <% end %>
+          <div class="mt-2">
+            <%= form.text_area :description,
+                rows: 4,
+                class: "block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-indigo-500",
+                placeholder: "Describe the constraint requirements and implementation details",
+                required: true %>
+          </div>
+          <p class="mt-3 text-sm/6 text-gray-600 dark:text-gray-400">
+            Provide clear, detailed requirements for this constraint.
+          </p>
+        </div>
+
+        <!-- Constraint Type Field -->
+        <div class="sm:col-span-3">
+          <%= form.label :constraint_type_id, "Constraint Type", class: "block text-sm/6 font-medium text-gray-900 dark:text-white" %>
+          <div class="mt-2 grid grid-cols-1">
+            <%= form.select :constraint_type_id,
+                options_from_collection_for_select(@constraint_types, :id, :name, @constraint.constraint_type_id),
+                { prompt: 'Select a constraint type' },
+                { class: "col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-1.5 pr-8 pl-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:*:bg-gray-800 dark:focus:outline-indigo-500" } %>
+            <svg viewBox="0 0 16 16" fill="currentColor" data-slot="icon" aria-hidden="true" class="pointer-events-none col-start-1 row-start-1 mr-2 size-5 self-center justify-self-end text-gray-500 sm:size-4 dark:text-gray-400">
+              <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Scope Field -->
+        <div class="sm:col-span-3">
+          <%= form.label :scope, class: "block text-sm/6 font-medium text-gray-900 dark:text-white" %>
+          <div class="mt-2 grid grid-cols-1">
+            <%= form.select :scope,
+                options_for_select([
+                  ['General (applies to all)', 'general'],
+                  ['User specific', 'user'],
+                  ['Project specific', 'project'],
+                  ['Organization specific', 'organization']
+                ], @constraint.scope),
+                {},
+                { class: "col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-1.5 pr-8 pl-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:*:bg-gray-800 dark:focus:outline-indigo-500" } %>
+            <svg viewBox="0 0 16 16" fill="currentColor" data-slot="icon" aria-hidden="true" class="pointer-events-none col-start-1 row-start-1 mr-2 size-5 self-center justify-self-end text-gray-500 sm:size-4 dark:text-gray-400">
+              <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Topics Field -->
+        <div class="col-span-full">
+          <label class="block text-sm/6 font-medium text-gray-900 dark:text-white">Topics</label>
+          <div class="mt-6 space-y-6">
+            <% if Topic.any? %>
+              <fieldset>
+                <div class="space-y-6">
+                  <% Topic.all.each do |topic| %>
+                    <div class="flex gap-3">
+                      <div class="flex h-6 shrink-0 items-center">
+                        <div class="group grid size-4 grid-cols-1">
+                          <%= check_box_tag "constraint[topic_ids][]", topic.id,
+                              @constraint.topics.include?(topic),
+                              id: "constraint_topic_ids_#{topic.id}",
+                              class: "col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-indigo-600 checked:bg-indigo-600 indeterminate:border-indigo-600 indeterminate:bg-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:checked:border-indigo-500 dark:checked:bg-indigo-500 dark:indeterminate:border-indigo-500 dark:indeterminate:bg-indigo-500 dark:focus-visible:outline-indigo-500 dark:disabled:border-white/5 dark:disabled:bg-white/10 dark:disabled:checked:bg-white/10 forced-colors:appearance-auto" %>
+                          <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white group-has-disabled:stroke-gray-950/25 dark:group-has-disabled:stroke-white/25">
+                            <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                            <path d="M3 7H11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-indeterminate:opacity-100" />
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="text-sm/6">
+                        <%= label_tag "constraint_topic_ids_#{topic.id}", class: "font-medium text-gray-900 dark:text-white" do %>
+                          <span class="inline-flex items-center gap-x-1.5 rounded-full px-2 py-1 text-xs font-medium text-gray-900 ring-1 ring-inset ring-gray-200 mr-2 dark:text-gray-300 dark:ring-white/10" style="background-color: <%= topic.color == 'orange' ? '#FED7AA' : (topic.color == 'blue' ? '#DBEAFE' : (topic.color == 'red' ? '#FECACA' : '#D1FAE5')) %>;">
+                            <%= topic.name %>
+                          </span>
+                        <% end %>
+                      </div>
+                    </div>
+                  <% end %>
+                </div>
+              </fieldset>
+            <% else %>
+              <p class="text-sm/6 text-gray-500 dark:text-gray-400">
+                No topics available.
+                <%= link_to "Create a topic", new_topic_path, target: "_blank",
+                    class: "font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300" %> first.
+              </p>
+            <% end %>
+          </div>
+          <p class="mt-3 text-sm/6 text-gray-600 dark:text-gray-400">
+            Select one or more topics that apply to this constraint.
+          </p>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="mt-6 flex items-center justify-end gap-x-6">
+        <%= link_to @constraint, class: "btn-secondary" do %>
+          Cancel
+        <% end %>
+        <%= form.submit "Update Constraint", class: "btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

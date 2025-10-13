@@ -15,7 +15,7 @@ class ConstraintsController < ApplicationController
 
   def create
     @constraint = Constraint.new(constraint_params)
-    
+
     if @constraint.save
       redirect_to @constraint, notice: "Constraint was successfully created."
     else
@@ -31,7 +31,7 @@ class ConstraintsController < ApplicationController
 
   def update
     @constraint = Constraint.find(params[:id])
-    
+
     if @constraint.update(constraint_params)
       redirect_to @constraint, notice: "Constraint was successfully updated."
     else
@@ -42,8 +42,15 @@ class ConstraintsController < ApplicationController
 
   def destroy
     @constraint = Constraint.find(params[:id])
+    constraint_type = @constraint.constraint_type
     @constraint.destroy
-    redirect_to constraints_path, notice: "Constraint was successfully deleted."
+
+    # Check if we came from a constraint type page and redirect back there
+    if request.referer&.include?("/constraint_types/")
+      redirect_to constraint_type_path(constraint_type), notice: "Constraint was successfully destroyed."
+    else
+      redirect_to constraints_path, notice: "Constraint was successfully destroyed."
+    end
   end
 
   private
