@@ -79,7 +79,7 @@ end
 # BDD Testing Gems
 group :development, :test do
   # Cucumber for BDD feature testing
-  gem 'cucumber-rails', '~> 3.0', require: false
+  gem 'cucumber-rails', '~> 4.0', require: false
   gem 'database_cleaner-active_record'
 
   # RSpec for unit testing (alternative to minitest)
