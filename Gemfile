@@ -19,7 +19,7 @@ gem "cssbundling-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 # Official MCP Ruby SDK for Model Context Protocol servers and clients
-gem "mcp", "~> 0.3.0"
+gem "mcp", "~> 0.4.0"
 # HTTP client for MCP transport layer
 gem "faraday", ">= 2.0"
 # JSON-RPC handler required by MCP server
